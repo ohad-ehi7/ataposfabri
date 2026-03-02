@@ -9,6 +9,7 @@ class Recipe extends Model
 {
     protected $fillable = [
         'product_id',
+        'name',
         'ingredient_id',
         'quantity',
     ];

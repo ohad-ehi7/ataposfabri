@@ -289,6 +289,8 @@ Route::group(['middleware' => 'admin'], function () {
     Route::post('/fabrication/recipes/edit', [RecipeController::class, 'update'])->name('admin.fabrication.recipes.edit');
     Route::delete('/fabrication/recipes/delete/{recipe}', [RecipeController::class, 'destroy'])->name('admin.fabrication.recipes.delete');
     Route::get('/fabrication/recipes/available-ingredients', [RecipeController::class, 'getAvailableIngredients'])->name('admin.fabrication.recipes.available-ingredients');
+    Route::get('/fabrication/recipes/recipes-for-production', [RecipeController::class, 'getRecipesForProduction'])->name('admin.fabrication.recipes.for-production');
+    Route::get('/fabrication/recipes/recipe-by-name', [RecipeController::class, 'getRecipeByName'])->name('admin.fabrication.recipes.by-name');
 
     // Productions - Format simple
     Route::get('/fabrication/productions', [ProductionController::class, 'index'])->name('admin.fabrication.productions.index');

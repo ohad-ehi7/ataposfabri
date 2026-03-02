@@ -10,6 +10,7 @@ class Production extends Model
 {
     protected $fillable = [
         'product_id',
+        'recipe_name',
         'quantity_produced',
         'total_cost',
         'notes',

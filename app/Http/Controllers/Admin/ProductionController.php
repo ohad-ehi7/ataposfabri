@@ -31,7 +31,15 @@ class ProductionController extends Controller
             ->orderBy('product_name')
             ->get();
             
-        return view('admin.fabrication.productions.index', compact('productions', 'products'));
+        // Recipes groupées par produit et nom de recette
+        $recipes = \App\Models\Recipe::with(['product', 'ingredient'])
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->groupBy(function($recipe) {
+                return $recipe->product_id . '-' . $recipe->name;
+            });
+            
+        return view('admin.fabrication.productions.index', compact('productions', 'products', 'recipes'));
     }
 
 
@@ -59,6 +67,7 @@ class ProductionController extends Controller
     {
         $validated = $request->validate([
             'product_id' => 'required|exists:products,id',
+            'recipe_name' => 'required|string|max:255',
             'quantity_produced' => 'required|numeric|min:0.0001',
             'notes' => 'nullable|string',
             'update_finished_stock' => 'nullable|in:0,1',
@@ -68,19 +77,24 @@ class ProductionController extends Controller
         $validated['update_finished_stock'] = $request->input('update_finished_stock') == '1';
         $validated['user_id'] = Auth::id();
 
-        // Vérifier que le produit a une recette
-        $product = Product::with('recipes.ingredient')->findOrFail($validated['product_id']);
+        // Vérifier que le produit a une recette avec ce nom
+        $recipes = \App\Models\Recipe::where('product_id', $validated['product_id'])
+            ->where('name', $validated['recipe_name'])
+            ->with('ingredient.unit')
+            ->get();
         
-        if ($product->recipes->isEmpty()) {
-            Session::flash('error', 'Ce produit n\'a pas de recette définie.');
-            return redirect()->route('admin.fabrication.productions.create');
+        if ($recipes->isEmpty()) {
+            Session::flash('error', 'Ce produit n\'a pas de recette définie avec ce nom.');
+            return redirect()->route('admin.fabrication.productions.index');
         }
+
+        $product = Product::findOrFail($validated['product_id']);
 
         // Calculer les quantités d'ingrédients nécessaires
         $ingredientsNeeded = [];
         $totalCost = 0;
         
-        foreach ($product->recipes as $recipe) {
+        foreach ($recipes as $recipe) {
             $quantityNeeded = $recipe->quantity * $validated['quantity_produced'];
             $ingredient = $recipe->ingredient;
             
@@ -89,7 +103,7 @@ class ProductionController extends Controller
                 Session::flash('error', 'Stock insuffisant pour l\'ingrédient: ' . $ingredient->name . 
                     '. Disponible: ' . $ingredient->stock_quantity . ' ' . $ingredient->unit->abbreviation . 
                     ', Requis: ' . $quantityNeeded);
-                return redirect()->route('admin.fabrication.productions.create');
+                return redirect()->route('admin.fabrication.productions.index');
             }
             
             $cost = $quantityNeeded * $ingredient->cost_per_unit;
@@ -109,6 +123,7 @@ class ProductionController extends Controller
             // Créer l'enregistrement de production
             $production = Production::create([
                 'product_id' => $validated['product_id'],
+                'recipe_name' => $validated['recipe_name'],
                 'quantity_produced' => $validated['quantity_produced'],
                 'total_cost' => $totalCost,
                 'notes' => $validated['notes'],
@@ -143,7 +158,7 @@ class ProductionController extends Controller
                     'user_id' => $validated['user_id'],
                     'currency_id' => $item['ingredient']->currency_id,
                     'exchange_rate' => 1,
-                    'notes' => 'Production: ' . $product->product_name . ' (qty: ' . $validated['quantity_produced'] . ')',
+                    'notes' => 'Production: ' . $product->product_name . ' - ' . $validated['recipe_name'] . ' (qty: ' . $validated['quantity_produced'] . ')',
                 ]);
             }
 
@@ -164,19 +179,19 @@ class ProductionController extends Controller
                     'user_id' => $validated['user_id'],
                     'currency_id' => $product->currency_id,
                     'exchange_rate' => 1,
-                    'notes' => 'Production terminée: ' . $product->product_name,
+                    'notes' => 'Production terminée: ' . $product->product_name . ' - ' . $validated['recipe_name'],
                 ]);
             }
 
             DB::commit();
 
             Session::flash('success', 'Production enregistrée avec succès. Coût total: ' . number_format($totalCost, 2));
-return redirect()->route('admin.fabrication.productions.index');
+            return redirect()->route('admin.fabrication.productions.index');
 
         } catch (\Exception $e) {
             DB::rollback();
             Session::flash('error', 'Erreur lors de l\'enregistrement de la production: ' . $e->getMessage());
-            return redirect()->route('admin.fabrication.productions.create');
+            return redirect()->route('admin.fabrication.productions.index');
         }
     }
 

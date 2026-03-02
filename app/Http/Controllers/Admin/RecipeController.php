@@ -73,8 +73,10 @@ class RecipeController extends Controller
     {
         $validated = $request->validate([
             'product_id' => 'required|exists:products,id',
-            'ingredient_id' => 'required|exists:ingredients,id',
-            'quantity' => 'required|numeric|min:0.0001',
+            'name' => 'required|string|max:255',
+            'ingredients' => 'required|array|min:1',
+            'ingredients.*.ingredient_id' => 'required|exists:ingredients,id',
+            'ingredients.*.quantity' => 'required|numeric|min:0.0001',
         ]);
 
         // Vérifier que le produit est de type manufactured
@@ -87,25 +89,29 @@ class RecipeController extends Controller
             return redirect()->route('admin.fabrication.recipes.index');
         }
 
-        // Vérifier si l'ingrédient n'est pas déjà dans la recette
-        $exists = Recipe::where('product_id', $validated['product_id'])
-            ->where('ingredient_id', $validated['ingredient_id'])
-            ->exists();
-            
-        if ($exists) {
-            if ($request->ajax()) {
-                return response()->json(['error' => 'Cet ingrédient est déjà dans la recette de ce produit.'], 422);
+        // Créer la recette avec tous les ingrédients
+        foreach ($validated['ingredients'] as $ingredientData) {
+            // Vérifier si l'ingrédient n'est pas déjà dans cette recette (même product_id et name)
+            $exists = Recipe::where('product_id', $validated['product_id'])
+                ->where('name', $validated['name'])
+                ->where('ingredient_id', $ingredientData['ingredient_id'])
+                ->exists();
+                
+            if ($exists) {
+                if ($request->ajax()) {
+                    return response()->json(['error' => 'Un ingrédient est déjà dans cette recette.'], 422);
+                }
+                Session::flash('error', 'Un ingrédient est déjà dans cette recette.');
+                return redirect()->route('admin.fabrication.recipes.index');
             }
-            Session::flash('error', 'Cet ingrédient est déjà dans la recette de ce produit.');
-            return redirect()->route('admin.fabrication.recipes.index');
+
+            Recipe::create([
+                'product_id' => $validated['product_id'],
+                'name' => $validated['name'],
+                'ingredient_id' => $ingredientData['ingredient_id'],
+                'quantity' => $ingredientData['quantity'],
+            ]);
         }
-
-        Recipe::create([
-            'product_id' => $validated['product_id'],
-            'ingredient_id' => $validated['ingredient_id'],
-            'quantity' => $validated['quantity'],
-        ]);
-
 
         if ($request->ajax()) {
             return response()->json(['success' => 'Recette créée avec succès.']);
@@ -207,5 +213,52 @@ class RecipeController extends Controller
             ->get();
             
         return response()->json($ingredients);
+    }
+
+    /**
+     * API: Retourne les recettesgroupées par nom (pour le dropdown de production)
+     */
+    public function getRecipesForProduction(Request $request)
+    {
+        $productId = $request->get('product_id');
+        
+        if (!$productId) {
+            return response()->json([]);
+        }
+        
+        // Récupérer les recettesgroupées par nom
+        $recipes = Recipe::where('product_id', $productId)
+            ->select('name')
+            ->distinct()
+            ->pluck('name');
+            
+        return response()->json($recipes);
+    }
+
+    /**
+     * API: Retourne les détails d'une recette par son nom
+     */
+    public function getRecipeByName(Request $request)
+    {
+        $productId = $request->get('product_id');
+        $recipeName = $request->get('recipe_name');
+        
+        if (!$productId || !$recipeName) {
+            return response()->json(['error' => 'Paramètres manquants'], 400);
+        }
+        
+        $recipes = Recipe::where('product_id', $productId)
+            ->where('name', $recipeName)
+            ->with(['ingredient.unit', 'product'])
+            ->get();
+            
+        if ($recipes->isEmpty()) {
+            return response()->json(['error' => 'Recette non trouvée'], 404);
+        }
+        
+        return response()->json([
+            'recipes' => $recipes,
+            'product' => $recipes->first()->product,
+        ]);
     }
 }
