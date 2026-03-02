@@ -1,0 +1,96 @@
+ /* Styling for the button */
+ .glass-button {
+    border: none;
+    outline: none;
+    padding: 10px 30px;
+    /* background-color: #0e24e7; */
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .glass-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0) 30%, rgba(255,255,255,0.2) 80%, rgba(255,255,255,0.5) 100%);
+    border-radius: 50%;
+    transition: width 0.5s ease, height 0.5s ease;
+    z-index: 0;
+    transform: translate(-20%, -20%);
+  }
+
+  .glass-button:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-button:hover::before {
+    width: 300%;
+    height: 300%;
+    transition: width 0.5s ease, height 0.5s ease;
+  }
+
+  .glass-button span {
+    position: relative;
+    z-index: 1;
+  }
+  .list-container ol {
+    max-width: 700px;
+    font-family: "Roboto", sans-serif;
+    margin: 32px auto;
+    line-height: 1.8;
+    list-style: none;
+    counter-reset: list-counter;
+  }
+/* list  */
+  .list-container li {
+    margin: 20px 32px;
+    position: relative;
+  }
+  
+  .list-container li::before {
+    content: counter(list-counter);
+    counter-increment: list-counter;
+    position: absolute;
+    top: 0;
+    left: -50px;
+    border: 2px solid #e72c2c;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background: #fff;
+    transition: all 200ms ease;
+  }
+  
+  .list-container li:hover::before {
+    background: #e72c2c;
+    color: #fff;
+  }
+  
+  .list-container li::after {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 42px;
+    height: calc(100% - 30px);
+    width: 1px;
+    background: #000;
+  }
+  
+  .list-container li:last-child::after {
+    height: calc(100% - 50px);
+  }
+  /* end list  */

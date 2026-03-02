@@ -1,0 +1,57 @@
+<?php
+
+return [
+
+	'Products' => 'Produits',
+	'Departement' => 'Département',
+	'Category' => 'Catégorie',
+	'Subcategory' => 'Sous-catégorie',
+	'Stock' => 'Stock',
+	'Sales' => 'Ventes',
+	'Purchase' => 'Achats',
+	'Backup & Restore' => 'Sauvegarde et restauration',
+	'Supplier' => 'Fournisseur',
+	'Customer' => 'Client',
+	'Report' => 'Rapport',
+	'User' => 'Utilisateur',
+	'Schedules' => 'Horaires',
+	'Station' => 'Station',
+	'Settings' => 'Paramètres',
+	'Currency & Exchange Rate' => 'Devise et taux de change',
+	'Exchange Currency' => 'Échange de devises',
+	'Profile' => 'Profils',
+
+	'Add New Product' => 'Ajouter un nouveau produit',
+	'Stock inventory' => 'Inventaire du stock',
+	'Purchase Return' => 'Retour d’achat',
+	'Users & Permissions' => 'Utilisateurs et permissions',
+	'Add New User' => 'Ajouter un nouvel utilisateur',
+	'Admins' => 'Administrateurs',
+	'Simple Employees' => 'Employés simples',
+	'Role & Permission' => 'Rôles et permissions',
+	'Shifts' => 'Quarts de travail',
+	'System' => 'Système',
+	'Payroll' => 'Paie',
+	'Payrolls' => 'Paies',
+
+	'POS' => 'Point de vente',
+	'Dashboard' => 'Tableau de bord',
+	'Sale Return' => 'Retour de vente',
+	'Register' => 'Caisse',
+	'Purchase & Sale' => 'Achats et ventes',
+	'Product Currency' => 'Devise du produit',
+	'Supplier & Customer' => 'Fournisseurs et clients',
+	'Employees' => 'Employés',
+	'Documentation' => 'Documentation',
+	'Expenses' => 'Dépenses',
+	'All Barcodes' => 'Tous les codes-barres',
+	'Services' => 'Services',
+	'Fabrication' => 'Fabrication',
+	'Units' => 'Unités de mesure',
+	'Ingredients' => 'Ingrédients',
+	'Recipes' => 'Recettes',
+	'Productions' => 'Productions',
+	'StockMovements' => 'Mouvements de stock'
+	
+];
+

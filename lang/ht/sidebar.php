@@ -1,0 +1,57 @@
+<?php
+
+return [
+
+	'Products' => 'Pwodwi',
+	'Departement' => 'Depatman',
+	'Category' => 'Kategori',
+	'Subcategory' => 'Sou-kategori',
+	'Stock' => 'Stock',
+	'Sales' => 'Lavant',
+	'Purchase' => 'Acha',
+	'Backup & Restore' => 'Sovgad & Retabli',
+	'Supplier' => 'Founisè',
+	'Customer' => 'Kliyan',
+	'Report' => 'Rapò',
+	'User' => 'Itilizatè',
+	'Schedules' => 'Orè',
+	'Station' => 'Estasyon',
+	'Settings' => 'Paramèt',
+	'Currency & Exchange Rate' => 'Lajan & To chanj',
+	'Exchange Currency' => 'Chanjman lajan',
+	'Profile' => 'Pwofil',
+
+	'Add New Product' => 'Ajoute nouvo pwodwi',
+	'Stock inventory' => 'Envantè stock',
+	'Purchase Return' => 'Retou acha',
+	'Users & Permissions' => 'Itilizatè & Otorizasyon',
+	'Add New User' => 'Ajoute nouvo itilizatè',
+	'Admins' => 'Administratè',
+	'Simple Employees' => 'Anplwaye senp',
+	'Role & Permission' => 'Wòl & Otorizasyon',
+	'Shifts' => 'Travay',
+	'System' => 'Sistèm',
+	'Payroll' => 'Pèyman salè',
+	'Payrolls' => 'Pèyman salè yo',
+
+	'POS' => 'Pwen Vant',
+	'Dashboard' => 'Tablo kontwòl',
+	'Sale Return' => 'Retou lavant',
+	'Register' => 'Kes',
+	'Purchase & Sale' => 'Acha & Lavant',
+	'Product Currency' => 'Lajan pwodwi',
+	'Supplier & Customer' => 'Founisè & Kliyan',
+	'Employees' => 'Anplwaye',
+	'Documentation' => 'Dokimantasyon',
+	'Expenses' => 'Depans',
+	'All Barcodes' => 'Tout kòd ba',
+	'Services' => 'Sèvis',
+	'Fabrication' => 'Fabrikasyon',
+	'Units' => 'Inite mezi',
+	'Ingredients' => 'Siryòz',
+	'Recipes' => 'Resèt',
+	'Productions' => 'Pwodiksyon',
+	'StockMovements' => 'Mouvman stock'
+
+];
+

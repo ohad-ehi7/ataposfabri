@@ -1,0 +1,73 @@
+	/* Make the Selectize input look like your custom design */
+	/* Main input — remove Selectize's default border/box */
+/* ==============================
+Main Selectize Input
+============================== */
+.selectize-control .selectize-input {
+	width: 100%;
+	padding: 6px 10px;
+	border: none;                     /* remove default border */
+	border-bottom: 1px solid #007bff; /* keep custom blue underline */
+	font-size: 14px;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: bold;
+	font-style: normal;
+	margin: 2px 0;
+	background-color: transparent;
+	color: #000000a2;
+	cursor: pointer;
+	outline: none;
+	box-shadow: none;                 /* remove default box-shadow */
+	border-radius: 0;                 /* remove rounding */
+}
+
+/* On focus — strengthen underline */
+.selectize-control .selectize-input.focus {
+	border-bottom: 2px solid #0056b3;
+	box-shadow: none;
+}
+
+/* ==============================
+Dropdown Container
+============================== */
+.selectize-control .selectize-dropdown {
+	border: 1px solid #007bff;
+	border-radius: 4px;
+	font-size: 14px;
+	font-family: 'Barlow Condensed', sans-serif;
+	background: #fff;
+	color: #333;
+	padding: 4px 0;
+}
+
+/* Dropdown options */
+.selectize-control .selectize-dropdown .option {
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+/* Hover effect for options */
+.selectize-control .selectize-dropdown .option:hover {
+	background-color: #007bff;
+	color: #fff;
+}
+
+/* ==============================
+Search Input Inside Dropdown
+============================== */
+.selectize-control .selectize-input input {
+	border: none;                     /* remove black border */
+	box-shadow: none;                 /* remove default shadow */
+	outline: none;                     /* no focus outline */
+	background: transparent;
+	padding: 6px 10px;
+	font-size: 14px;
+	font-family: 'Barlow Condensed', sans-serif;
+	color: #000000a2;
+}
+
+/* Optional: Placeholder styling */
+.selectize-control .selectize-input input::placeholder {
+	color: #00000050;  /* lighter gray */
+	font-style: italic;
+}
